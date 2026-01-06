@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Courier New', monospace;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0a0a;
+    color: #8b0000;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #8b0000;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff0000;
+  }
+}
+
+/* Custom component classes */
+@layer components {
+  .nav-link {
+    @apply text-gray-400 hover:text-red-500 transition-all duration-300 px-4 py-2 rounded-md text-sm font-bold uppercase tracking-wider border-b-2 border-transparent hover:border-red-500;
+    text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 px-6 rounded transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-red-800 text-red-400 hover:bg-red-800 hover:text-white font-bold py-3 px-6 rounded transition-all duration-300 transform hover:scale-105;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2);
+  }
+  
+  .weapon-card {
+    @apply bg-gray-900 border-2 border-red-900 rounded-lg overflow-hidden transform transition-all duration-500 hover:scale-105 hover:border-red-600 hover:shadow-2xl hover:shadow-red-900/50;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+    box-shadow: 0 8px 32px rgba(139, 0, 0, 0.3);
+  }
+  
+  .hero-section {
+    @apply relative h-screen flex items-center justify-center;
+    background: 
+      radial-gradient(ellipse at center, rgba(139, 0, 0, 0.2) 0%, transparent 70%),
+      linear-gradient(135deg, #0a0a0a 0%, #000000 100%);
+  }
+
+  .death-text {
+    @apply text-red-600 font-bold tracking-wider;
+    text-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4);
+  }
+
+  .skull-icon {
+    @apply inline-block;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.6));
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-red-gradient {
+    @apply bg-gradient-to-r from-red-500 via-red-600 to-red-800 bg-clip-text text-transparent;
+    filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+  }
+
+  .death-glow {
+    box-shadow: 0 0 30px rgba(139, 0, 0, 0.6), inset 0 0 30px rgba(139, 0, 0, 0.1);
+  }
+
+  .blood-splatter {
+    position: relative;
+  }
+
+  .blood-splatter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(139, 0, 0, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .death-border {
+    border: 2px solid #8b0000;
+    box-shadow: 
+      0 0 10px rgba(139, 0, 0, 0.5),
+      inset 0 0 10px rgba(139, 0, 0, 0.1);
+  }
+}
+
+/* Animations */
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.8);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s infinite;
+}
+
+/* Loading animation */
+@keyframes death-loading {
+  0% {
+    transform: rotate(0deg);
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+    filter: hue-rotate(360deg);
+  }
+}
+
+.death-loading {
+  animation: death-loading 3s linear infinite;
+}
