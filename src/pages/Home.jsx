@@ -141,8 +141,6 @@ const categories = [
 ];
 
 export default function Home() {
-  const [hoveredCategory, setHoveredCategory] = useState(null);
-
   return (
     <div className="min-h-screen bg-black text-white relative overflow-hidden">
       <AnimatedBackground />
@@ -224,8 +222,6 @@ export default function Home() {
                 key={category.name}
                 to={category.path}
                 className="group relative overflow-hidden rounded-lg bg-gray-800 border border-gray-700 hover:border-red-600 transition-all duration-300 transform hover:scale-105"
-                onMouseEnter={() => setHoveredCategory(index)}
-                onMouseLeave={() => setHoveredCategory(null)}
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
                 

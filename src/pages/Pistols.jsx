@@ -1,6 +1,5 @@
 // src/pages/Pistols.jsx
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 
 // Pistol data with images
 const pistols = [
